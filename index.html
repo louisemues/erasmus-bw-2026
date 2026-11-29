@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Louise Muës · Erasmus BW 2026</title>
+  <meta name="description" content="Louise Muës, a student from Belgium, preparing for Erasmus BW 2026.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="flag" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <main class="page">
+    <header class="hero">
+      <p class="badge">Erasmus BW 2026</p>
+      <h1>Louise Muës</h1>
+      <p class="lead">Student from Belgium</p>
+    </header>
+
+    <section class="card intro" aria-labelledby="about-title">
+      <h2 id="about-title">About me</h2>
+      <p>
+        Hi! I'm Louise, a student from Belgium. I'm getting ready for Erasmus BW 2026,
+        where I'll work with students from other countries, use AI to develop a business idea,
+        and build and publish real projects online.
+      </p>
+      <p>
+        I like learning by doing, working in a team and meeting people with a different point of view.
+        This page is my first step: written locally, saved on GitHub and published with Vercel.
+      </p>
+    </section>
+
+    <section class="card greet" aria-labelledby="greet-title">
+      <h2 id="greet-title">Say hello the Belgian way</h2>
+      <p class="hint">Belgium has three official languages: Dutch, French and German. Press the button to be greeted in each.</p>
+
+      <button id="greetButton" class="button" type="button">
+        <span class="button-wave" aria-hidden="true">👋</span>
+        <span>Greet me</span>
+      </button>
+
+      <div class="output" id="greetOutput" aria-live="polite">
+        <p class="greeting" id="greeting">Press the button to start.</p>
+        <p class="language" id="language"></p>
+      </div>
+      <p class="counter" id="counter">0 greetings so far</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Louise Muës · Made for Erasmus BW 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

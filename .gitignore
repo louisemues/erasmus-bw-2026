@@ -1,0 +1,4 @@
+.DS_Store
+_laptop-setup/
+node_modules/
+.vercel
