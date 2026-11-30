@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Louise Muës · Erasmus BW 2026</title>
-  <meta name="description" content="Louise Muës, a student from Belgium, preparing for Erasmus BW 2026.">
+  <title>Louise Muës</title>
+  <meta name="description" content="Louise Muës, student from Leuven, Belgium. In Riga for Erasmus BW 2026.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,34 +12,98 @@
 
   <main class="page">
     <header class="hero">
-      <p class="badge">Erasmus BW 2026</p>
-      <h1>Louise Muës</h1>
-      <p class="lead">Student from Belgium</p>
+      <div class="photo-wrap">
+        <button class="photo-btn" id="photoBtn" type="button" data-full="louise-full.jpg" data-alt="Louise Muës smiling on a rooftop, full size" aria-label="Enlarge photo of Louise">
+          <img class="photo" src="louise.jpg" alt="Louise Muës smiling on a rooftop">
+          <span class="zoom-hint" aria-hidden="true">🔍</span>
+        </button>
+      </div>
+      <div class="hero-text">
+        <p class="badge">📍 Currently in Riga · Erasmus BW 2026</p>
+        <h1>Hi, I'm Louise Muës</h1>
+        <p class="lead">Business Management student at UCLL, Leuven · Chiro leader</p>
+      </div>
     </header>
 
-    <section class="card intro" aria-labelledby="about-title">
+    <section class="card tilt-left" aria-labelledby="about-title">
       <h2 id="about-title">About me</h2>
       <p>
-        Hi! I'm Louise, a student from Belgium. I'm getting ready for Erasmus BW 2026,
-        where I'll work with students from other countries, use AI to develop a business idea,
-        and build and publish real projects online.
+        I study Business Management at UCLL in Leuven, and I love spending time with my friends
+        and family. I say what I think and I love going out, but during the week I also need a rest day to watch my series.
       </p>
       <p>
-        I like learning by doing, working in a team and meeting people with a different point of view.
-        This page is my first step: written locally, saved on GitHub and published with Vercel.
+        Next step: <strong>accountancy and auditing</strong>. I use AI to turn a pile of
+        information into a clear overview. This week I'm in Riga, building and selling my own
+        side hustle with AI.
       </p>
+    </section>
+
+    <section class="card" aria-labelledby="leuven-title">
+      <h2 id="leuven-title">📍 My Leuven</h2>
+      <p>Leuven is such a fun student city. I wouldn't want to live anywhere else.</p>
+      <div class="grid">
+        <article class="mini">
+          <span class="emoji" aria-hidden="true">☀️</span>
+          <h3>By day</h3>
+          <p>HDR is my favourite café to hang out with friends during the day.</p>
+        </article>
+        <article class="mini">
+          <span class="emoji" aria-hidden="true">🌙</span>
+          <h3>By night</h3>
+          <p>Going out? You'll find me at Dulci.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="exp-title">
+      <h2 id="exp-title">🏆 Things I've actually done</h2>
+      <div class="grid">
+        <article class="mini">
+          <button class="thumb-btn" type="button" data-full="flora-gin.jpg" data-alt="Bottles of Flora Gin" aria-label="Enlarge photo of Flora Gin">
+            <img class="thumb" src="flora-gin-thumb.jpg" alt="Bottles of Flora Gin with their white labels">
+          </button>
+          <h3>Gin company CEO · Flora Gin</h3>
+          <p>For a school project, five of us created and sold our own gin, Flora Gin (“Discover the bloom”). I was the CEO and divided the tasks.</p>
+        </article>
+        <article class="mini">
+          <span class="emoji" aria-hidden="true">🕵️‍♀️</span>
+          <h3>AI headhunter</h3>
+          <p>I searched LinkedIn for senior accountants. AI built an Excel shortlist with a score out of 100, then I contacted the best matches.</p>
+        </article>
+        <article class="mini">
+          <span class="emoji" aria-hidden="true">🇪🇺</span>
+          <h3>EU paper helper</h3>
+          <p>I helped structure a paper for the European Commission, using AI to connect the dots between countries.</p>
+        </article>
+        <article class="mini">
+          <span class="emoji" aria-hidden="true">⛺</span>
+          <h3>Chiro leader</h3>
+          <p>Every Sunday: entertaining a group of kids, keeping the chaos under control and fixing whatever goes wrong.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card tilt-right" aria-labelledby="facts-title">
+      <h2 id="facts-title">🎲 Random facts</h2>
+      <ul class="tags">
+        <li>🗣️ Speaks Dutch (not French or German)</li>
+        <li>🏃‍♀️ Runs twice a week</li>
+        <li>🤖 Uses AI for everything</li>
+        <li>🎨 Loves making posters in Canva</li>
+                        <li>⏰ Sometimes a little last-minute</li>
+      </ul>
     </section>
 
     <section class="card greet" aria-labelledby="greet-title">
       <h2 id="greet-title">Say hello the Belgian way</h2>
-      <p class="hint">Belgium has three official languages: Dutch, French and German. Press the button to be greeted in each.</p>
+      <p class="hint">Belgium has three official languages (Dutch, French and German), so here is a hello in each.</p>
 
       <button id="greetButton" class="button" type="button">
         <span class="button-wave" aria-hidden="true">👋</span>
         <span>Greet me</span>
       </button>
 
-      <div class="output" id="greetOutput" aria-live="polite">
+      <div class="output" aria-live="polite">
         <p class="greeting" id="greeting">Press the button to start.</p>
         <p class="language" id="language"></p>
       </div>
@@ -47,8 +111,13 @@
     </section>
   </main>
 
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">✕</button>
+    <img id="lightboxImg" src="louise-full.jpg" alt="Louise Muës smiling on a rooftop, full size">
+  </div>
+
   <footer class="footer">
-    <p>© 2026 Louise Muës · Made for Erasmus BW 2026</p>
+    <p>© 2026 Louise Muës</p>
   </footer>
 
   <script src="script.js"></script>

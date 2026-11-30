@@ -28,3 +28,28 @@ button.addEventListener("click", () => {
   greeting.classList.add("pop");
   button.classList.add("waving");
 });
+
+// Click a photo to see it full size
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const closeBtn = document.getElementById("lightboxClose");
+let lastOpener = null;
+
+function openPhoto(btn) {
+  lastOpener = btn;
+  lightboxImg.src = btn.dataset.full;
+  lightboxImg.alt = btn.dataset.alt || "";
+  lightbox.hidden = false;
+  document.body.style.overflow = "hidden";
+  closeBtn.focus();
+}
+function closePhoto() {
+  lightbox.hidden = true;
+  document.body.style.overflow = "";
+  if (lastOpener) lastOpener.focus();
+}
+
+document.querySelectorAll("[data-full]").forEach((btn) => btn.addEventListener("click", () => openPhoto(btn)));
+closeBtn.addEventListener("click", closePhoto);
+lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closePhoto(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lightbox.hidden) closePhoto(); });
