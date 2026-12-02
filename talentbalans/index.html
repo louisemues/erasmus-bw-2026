@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TalentBalans – kandidaten via LinkedIn</title>
-<meta name="description" content="Geen reacties op uw vacature? Ik vind uw toekomstig personeel op LinkedIn: een lijst met passende kandidaten uit uw regio, elk met een score op 100.">
+<meta name="description" content="Geen reacties op uw vacature? Ik vind uw toekomstige personeel op LinkedIn: een lijst met passende kandidaten uit uw regio, elk met een score op 100.">
 <meta name="theme-color" content="#0a1628">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,7 +139,10 @@
   .field textarea{min-height:110px;resize:vertical}
   .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--mint);box-shadow:0 0 0 4px rgba(52,211,153,.25)}
   .consent{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#c9d6e8}
-  .consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--mint);flex:none}
+  .consent{margin:0;justify-content:center;text-align:center}
+  .roles-title{margin:26px 0 8px;font-size:14px;color:#9fb2cc;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+  .roles{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .roles li{font-size:15px;font-weight:600;color:#062a1e;background:#7cf0c5;padding:6px 13px;border-radius:999px}
   .form .btn{border:0;cursor:pointer;width:100%;font-family:inherit}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .form .two{display:grid;gap:16px}
@@ -188,8 +191,8 @@
   <section class="hero" aria-labelledby="titel">
     <div class="wrap hero-grid">
       <div>
-        <span class="pill"><b></b>Voor kleine bedrijven in Vlaanderen</span>
-        <h1 id="titel">Geen reacties op uw vacature? <span class="slogan">Ik vind uw toekomstig personeel op <span class="li">LinkedIn</span>.</span></h1>
+        <span class="pill"><b></b>Voor kantoorjobs in Vlaanderen</span>
+        <h1 id="titel">Geen reacties op uw vacature? <span class="slogan">Ik vind uw toekomstige personeel op <span class="li">LinkedIn</span>.</span></h1>
         <p class="lead">U krijgt een lijst met passende kandidaten uit uw regio, elk met een score op 100. Zo weet u meteen wie u eerst belt.</p>
         <div class="cta-row">
           <a class="btn" href="#afspraak">Plan een gesprek
@@ -197,6 +200,8 @@
           <a class="ghost" href="#voorbeeld">Bekijk een voorbeeld ↓</a>
         </div>
         <p class="cta-note">Vul een kort formulier in. Vrijblijvend.</p>
+        <p class="roles-title">Voor functies zoals</p>
+        <ul class="roles"><li>Boekhouding</li><li>Sales</li><li>HR</li><li>IT</li><li>Administratie</li><li>Marketing</li><li>Customer service</li></ul>
         <ul class="chips">
           <li>Uit uw regio</li><li>Score op 100</li><li>Klaar contactbericht</li>
         </ul>
@@ -314,7 +319,7 @@
         <details><summary>Wat als niemand reageert?</summary>
           <p>Dat kan ik niet beloven. De score toont hoe goed iemand past en hoeveel kans er is dat die openstaat voor een overstap. Zo begint u bij wie het meest kans maakt.</p></details>
         <details><summary>Voor welke functies werkt het?</summary>
-          <p>Voor functies waarvoor mensen op LinkedIn staan: boekhouding, administratie, sales, technisch-commercieel, IT. Voor jobs in de keuken, de bouw of als chauffeur staan er weinig kandidaten op LinkedIn. Dat zeg ik u dan eerlijk in het gesprek.</p></details>
+          <p>Voor kantoorjobs, waarvoor mensen een LinkedIn-profiel hebben: boekhouding, administratie, sales, HR, IT, marketing, customer service, technisch-commercieel. Voor jobs in de keuken, de bouw of als chauffeur staan er weinig kandidaten op LinkedIn. Dat zeg ik u dan eerlijk in het gesprek.</p></details>
         <details><summary>Wat kost het?</summary>
           <p>U krijgt vooraf een vaste prijs per vacature, geen percentage van het loon. Die bespreken we in het gesprek.</p></details>
       </div>
@@ -342,20 +347,16 @@
           </div>
           <div class="two">
             <div class="field"><label for="email">E-mailadres *</label><input id="email" type="email" name="email" required autocomplete="email"></div>
-            <div class="field"><label for="tel">Telefoonnummer *</label><input id="tel" type="tel" name="Telefoon" required autocomplete="tel"></div>
+            <div class="field"><label for="tel">Telefoonnummer <small>(optioneel)</small></label><input id="tel" type="tel" name="Telefoon" autocomplete="tel"></div>
           </div>
-          <div class="two">
-            <div class="field"><label for="functie">Welke functie zoekt u? *</label><input id="functie" name="Functie" required placeholder="bv. boekhouder"></div>
-            <div class="field"><label for="gemeente">Gemeente van uw zaak *</label><input id="gemeente" name="Gemeente" required autocomplete="address-level2"></div>
-          </div>
+          <div class="field"><label for="functie">Welke functie zoekt u? <small>(optioneel)</small></label><input id="functie" name="Functie" placeholder="bv. boekhouder of sales"></div>
           <div class="field"><label for="wanneer">Wanneer past een gesprek?</label>
             <select id="wanneer" name="Wanneer">
               <option>Zo snel mogelijk</option><option>Deze week</option><option>Volgende week</option><option>Later</option>
             </select></div>
           <div class="field"><label for="bericht">Nog iets dat ik moet weten? <small>(optioneel)</small></label>
             <textarea id="bericht" name="Bericht" placeholder="bv. hoe lang de vacature al openstaat"></textarea></div>
-          <label class="consent"><input type="checkbox" name="Toestemming" value="ja" required>
-            <span>Ik ga akkoord dat Louise Muës (TalentBalans) deze gegevens gebruikt om mij te contacteren over deze aanvraag.</span></label>
+          <p class="consent">Ik gebruik uw gegevens alleen om contact met u op te nemen over deze aanvraag.</p>
           <button class="btn" type="submit">Verstuur aanvraag
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <p class="cta-note" style="text-align:center;margin:0">Vrijblijvend. U beslist na het gesprek.</p>
