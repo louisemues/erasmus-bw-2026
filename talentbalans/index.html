@@ -128,6 +128,37 @@
   footer{color:var(--muted);font-size:14px;text-align:center;padding:34px 20px 110px}
 
 
+
+  /* voorbeeldlijst */
+  .sample-intro{color:var(--muted);margin:10px 0 0}
+  .sample{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 24px 60px -30px rgba(10,22,40,.35);overflow:hidden}
+  .sample-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+  .sample-head b{display:block;font-size:16px}
+  .sample-head .muted{font-size:14px}
+  .fict{flex:none;font-size:13px;font-weight:600;color:#b05428;background:#ffefe6;padding:5px 11px;border-radius:999px}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .sample table{border-collapse:collapse;min-width:1560px;font-size:14.5px}
+  .sample th{background:var(--soft);text-align:left;font-weight:600;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.03em;padding:11px 10px;font-size:12px;white-space:nowrap}
+  .sample td{padding:12px 9px;border-top:1px solid var(--line);vertical-align:top;line-height:1.4}
+  .sample tbody tr:nth-child(-n+2){background:#f1fbf6}
+  .sample .rank{font-family:"Plus Jakarta Sans";font-weight:800;color:var(--accent)}
+  .sample .who{font-weight:600;white-space:nowrap}
+  .sample td.why{min-width:220px}
+  .branch{display:inline-block;font-size:13px;font-weight:600;color:#1f4e79;background:#e8f0fb;padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .status{display:inline-block;font-size:13px;color:var(--muted);background:var(--soft);padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .sample th:first-child,.sample td:first-child{position:sticky;left:0;background:inherit;z-index:1}
+  .sample thead th:first-child{background:var(--soft)}
+  .sample tbody tr td:first-child{background:#fff}
+  .sample tbody tr:nth-child(-n+2) td:first-child{background:#f1fbf6}
+  .muted{color:var(--muted)}
+  .att{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+  .att-hi{background:#dcf7ec;color:#06784f}
+  .att-mid{background:#fff4d6;color:#966a0a}
+  .sc{display:inline-block;font-weight:700;color:#062a1e;background:var(--grad);padding:4px 11px;border-radius:999px}
+  .plink{display:inline-block;font-size:13px;font-weight:600;color:#1d4ed8;background:#dbeafe;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .sample-note{font-size:14px;color:var(--muted);margin:0;padding:12px 20px;border-top:1px solid var(--line)}
+  .swipe{display:block;font-size:14px;font-weight:600;color:var(--accent);padding:10px 20px 0}
+
   /* afspraakformulier */
   .final{text-align:left}
   .final .intro{text-align:center}
@@ -268,7 +299,29 @@
   <section>
     <div class="wrap">
       <div class="eyebrow">Wat u krijgt</div>
-      <h2>Eén Excel-bestand voor uw vacature.</h2>
+      <h2>Eén overzichtelijke lijst voor uw vacature.</h2>
+      <p class="sample-intro">Zo ziet de lijst eruit die u van mij krijgt:</p>
+      <div class="sample reveal">
+        <div class="sample-head">
+          <div><b>Kandidatenlijst</b><span class="muted">Accountant · vestigingen Mechelen en Leuven · beste eerst</span></div>
+          <span class="fict">Fictief voorbeeld</span>
+        </div>
+        <span class="swipe">← Schuif opzij voor alle kolommen →</span>
+        <div class="table-scroll" tabindex="0" aria-label="Voorbeeld van een kandidatenlijst, schuif opzij voor meer kolommen">
+          <table>
+            <thead><tr><th>#</th><th>Kandidaat</th><th>Huidige functie</th><th>In functie sinds</th><th>Studie</th><th>Woont</th><th>Dichtstbijzijnde vestiging</th><th>Ervaring</th><th>Talen</th><th>Aantrekkelijk</th><th>Score</th><th>Waarom past deze persoon?</th><th>Nog na te kijken</th><th>Status</th><th>LinkedIn</th></tr></thead>
+            <tbody>
+            <tr><td class="rank">1</td><td class="who">Kandidaat A</td><td><b>Accountant</b><br><span class="muted">bij Kantoor Beta</span></td><td>2022 (4 jaar)</td><td>Bachelor accountancy-fiscaliteit</td><td>Lier</td><td><span class="branch">Mechelen · 15 km</span></td><td>6 jaar</td><td style="white-space:nowrap">NL, EN</td><td><span class="att att-hi">hoog</span></td><td><span class="sc">92,5</span></td><td class="why">Volledige boekhouding en Biztax, werkt in Exact Online</td><td class="muted">—</td><td><span class="status">Nog niet gecontacteerd</span></td><td><span class="plink">Profiel ↗</span></td></tr>
+            <tr><td class="rank">2</td><td class="who">Kandidaat B</td><td><b>Boekhouder</b><br><span class="muted">bij Kantoor Epsilon</span></td><td>2021 (5 jaar)</td><td>Bachelor bedrijfsmanagement</td><td>Duffel</td><td><span class="branch">Mechelen · 11 km</span></td><td>5 jaar</td><td style="white-space:nowrap">NL, EN, FR</td><td><span class="att att-hi">hoog</span></td><td><span class="sc">90,3</span></td><td class="why">Btw-aangiftes en jaarrekeningen in Yuki</td><td class="muted">—</td><td><span class="status">Nog niet gecontacteerd</span></td><td><span class="plink">Profiel ↗</span></td></tr>
+            <tr><td class="rank">3</td><td class="who">Kandidaat C</td><td><b>Accountant-stagiair</b><br><span class="muted">bij Kantoor Delta</span></td><td>2024 (2 jaar)</td><td>Master TEW, ITAA-stage</td><td>Mechelen</td><td><span class="branch">Mechelen · 3 km</span></td><td>3 jaar</td><td style="white-space:nowrap">NL, EN</td><td><span class="att att-hi">hoog</span></td><td><span class="sc">86,0</span></td><td class="why">ITAA-stage loopt, doet btw en jaarafsluiting</td><td class="muted">Nog stagiair: niveau bespreken</td><td><span class="status">Nog niet gecontacteerd</span></td><td><span class="plink">Profiel ↗</span></td></tr>
+            <tr><td class="rank">4</td><td class="who">Kandidaat D</td><td><b>Dossierbeheerder</b><br><span class="muted">bij Kantoor Alfa</span></td><td>2020 (6 jaar)</td><td>Bachelor boekhouden</td><td>Bonheiden</td><td><span class="branch">Mechelen · 8 km</span></td><td>7 jaar</td><td style="white-space:nowrap">NL, EN</td><td><span class="att att-mid">middel</span></td><td><span class="sc">86,0</span></td><td class="why">Eigen KMO-portefeuille, jaarafsluiting en btw</td><td class="muted">—</td><td><span class="status">Nog niet gecontacteerd</span></td><td><span class="plink">Profiel ↗</span></td></tr>
+            <tr><td class="rank">5</td><td class="who">Kandidaat E</td><td><b>Dossierbeheerder</b><br><span class="muted">bij Kantoor My</span></td><td>2023 (3 jaar)</td><td>Graduaat boekhouden</td><td>Kampenhout</td><td><span class="branch">Leuven · 14 km</span></td><td>4 jaar</td><td style="white-space:nowrap">NL, EN</td><td><span class="att att-hi">hoog</span></td><td><span class="sc">83,2</span></td><td class="why">Eigen dossiers, btw en jaarafsluiting</td><td class="muted">Diploma nakijken</td><td><span class="status">Nog niet gecontacteerd</span></td><td><span class="plink">Profiel ↗</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sample-note">U krijgt de lijst per e-mail, als bestand dat u opent in Excel, Google Sheets of Numbers.</p>
+      </div>
+      <p class="sample-intro" style="margin-top:34px">Wat er allemaal in zit:</p>
       <ul class="get">
         <li class="reveal">Passende LinkedIn-profielen uit uw regio, met een link naar elk profiel.</li>
         <li class="reveal">Per profiel een score op 100: ervaring, huidige functie, afstand tot uw zaak, diploma, talen en hoe aantrekkelijk uw job voor hen is.</li>
