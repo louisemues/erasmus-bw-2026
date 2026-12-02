@@ -127,12 +127,30 @@
   .final .cta-note{margin-top:14px}
   footer{color:var(--muted);font-size:14px;text-align:center;padding:34px 20px 110px}
 
+
+  /* afspraakformulier */
+  .final{text-align:left}
+  .final .intro{text-align:center}
+  .form{display:grid;gap:16px;margin-top:30px;text-align:left}
+  .field label{display:block;font-size:15px;font-weight:600;color:#dbe6f5;margin-bottom:6px}
+  .field label small{font-weight:400;color:#9fb2cc}
+  .field input,.field select,.field textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:2px solid transparent;
+        border-radius:14px;padding:13px 15px;outline:none;transition:border-color .2s,box-shadow .2s}
+  .field textarea{min-height:110px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--mint);box-shadow:0 0 0 4px rgba(52,211,153,.25)}
+  .consent{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#c9d6e8}
+  .consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--mint);flex:none}
+  .form .btn{border:0;cursor:pointer;width:100%;font-family:inherit}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .form .two{display:grid;gap:16px}
+  @media (min-width:700px){.form .two{grid-template-columns:1fr 1fr}}
+
   /* vaste knop op gsm */
   .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
           background:rgba(10,22,40,.92);backdrop-filter:blur(10px);color:#fff;border-radius:18px;padding:10px 10px 10px 18px;
           box-shadow:0 16px 40px -10px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .35s ease}
-  .sticky.show{transform:none}
   .sticky{transform:none}
+  .sticky.hide{transform:translateY(160%)}
   .sticky span{font-size:15px;font-weight:600;white-space:nowrap}
   .sticky .btn{width:auto}
   .sticky .btn{padding:12px 18px;font-size:16px;box-shadow:none}
@@ -161,7 +179,7 @@
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top"><i></i>TalentBalans</a>
-    <a class="nav-cta" href="mailto:louisemues@gmail.com?subject=Gesprek%20over%20mijn%20vacature">Contact</a>
+    <a class="nav-cta" href="#afspraak">Contact</a>
   </div>
 </header>
 
@@ -174,11 +192,11 @@
         <h1 id="titel">Vindt u geen personeel? <span class="slogan">Ik vind ze voor u via <span class="li">LinkedIn</span>.</span></h1>
         <p class="lead">Ik zoek mensen uit uw regio die passen bij uw vacature. U krijgt ze in één Excel-lijst, met een score op 100 en een top 5 van wie u eerst belt.</p>
         <div class="cta-row">
-          <a class="btn" href="mailto:louisemues@gmail.com?subject=Gesprek%20over%20mijn%20vacature">Plan een gesprek
+          <a class="btn" href="#afspraak">Plan een gesprek
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="ghost" href="#voorbeeld">Bekijk een voorbeeld ↓</a>
         </div>
-        <p class="cta-note">20 minuten, vrijblijvend. U beslist daarna.</p>
+        <p class="cta-note">Vul een kort formulier in. Vrijblijvend.</p>
         <ul class="chips">
           <li>Uit uw regio</li><li>Score op 100</li><li>Klaar contactbericht</li>
         </ul>
@@ -303,15 +321,45 @@
     </div>
   </section>
 
-  <!-- Slot -->
-  <section>
-    <div class="wrap">
+  <!-- Afspraak -->
+  <section id="afspraak">
+    <div class="wrap narrow">
       <div class="final reveal" id="slot">
-        <h2>Weet wie u eerst moet bellen.</h2>
-        <p>Vertel me in 20 minuten wie u zoekt. Daarna weet u of het voor uw vacature werkt.</p>
-        <a class="btn" href="mailto:louisemues@gmail.com?subject=Gesprek%20over%20mijn%20vacature">Plan een gesprek
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <p class="cta-note">20 minuten, vrijblijvend. U beslist daarna.</p>
+        <div class="intro">
+          <h2>Plan een gesprek.</h2>
+          <p>Vertel me kort wie u zoekt. Ik neem zo snel mogelijk contact met u op om een gesprek van 20 minuten in te plannen.</p>
+        </div>
+        <form class="form" action="https://formsubmit.co/louisemues@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="Nieuwe aanvraag via TalentBalans">
+          <input type="hidden" name="_next" value="https://erasmus-bw-2026-swart.vercel.app/talentbalans/bedankt.html">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <div class="hp" aria-hidden="true"><label>Laat dit leeg <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="two">
+            <div class="field"><label for="bedrijf">Bedrijfsnaam *</label><input id="bedrijf" name="Bedrijfsnaam" required autocomplete="organization"></div>
+            <div class="field"><label for="naam">Uw naam *</label><input id="naam" name="Naam" required autocomplete="name"></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="email">E-mailadres *</label><input id="email" type="email" name="email" required autocomplete="email"></div>
+            <div class="field"><label for="tel">Telefoonnummer *</label><input id="tel" type="tel" name="Telefoon" required autocomplete="tel"></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="functie">Welke functie zoekt u? *</label><input id="functie" name="Functie" required placeholder="bv. boekhouder"></div>
+            <div class="field"><label for="gemeente">Gemeente van uw zaak *</label><input id="gemeente" name="Gemeente" required autocomplete="address-level2"></div>
+          </div>
+          <div class="field"><label for="wanneer">Wanneer past een gesprek?</label>
+            <select id="wanneer" name="Wanneer">
+              <option>Zo snel mogelijk</option><option>Deze week</option><option>Volgende week</option><option>Later</option>
+            </select></div>
+          <div class="field"><label for="bericht">Nog iets dat ik moet weten? <small>(optioneel)</small></label>
+            <textarea id="bericht" name="Bericht" placeholder="bv. hoe lang de vacature al openstaat"></textarea></div>
+          <label class="consent"><input type="checkbox" name="Toestemming" value="ja" required>
+            <span>Ik ga akkoord dat Louise Muës (TalentBalans) deze gegevens gebruikt om mij te contacteren over deze aanvraag.</span></label>
+          <button class="btn" type="submit">Verstuur aanvraag
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="cta-note" style="text-align:center;margin:0">Vrijblijvend. U beslist na het gesprek.</p>
+        </form>
       </div>
     </div>
   </section>
@@ -321,13 +369,16 @@
 
 <div class="sticky" id="sticky">
   <span>Personeel nodig?</span>
-  <a class="btn" href="mailto:louisemues@gmail.com?subject=Gesprek%20over%20mijn%20vacature">Plan een gesprek</a>
+  <a class="btn" href="#afspraak">Plan een gesprek</a>
 </div>
 
 <script>
   // Blokken zacht laten verschijnen bij het scrollen
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // Vaste knop verbergen zolang het formulier in beeld is
+  const sticky=document.getElementById('sticky');
+  new IntersectionObserver(([e]) => sticky.classList.toggle('hide', e.isIntersecting), {threshold:.1}).observe(document.getElementById('afspraak'));
 </script>
 </body>
 </html>
